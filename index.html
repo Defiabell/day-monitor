@@ -1,9 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="refresh" content="0; url=./dashboard.html" />
-  <title>Day Monitor Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Day Monitor — AI time tracker for macOS</title>
+  <meta name="description" content="Day Monitor is a macOS menu-bar app that screenshots your screen every ~20 seconds, lets Claude label the activity, and keeps the result in a local SQLite database. Try the demo dashboard with sample data." />
+  <link rel="canonical" href="https://defiabell.github.io/day-monitor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Day Monitor" />
+  <meta property="og:title" content="Day Monitor — AI time tracker for macOS" />
+  <meta property="og:description" content="A macOS menu-bar app that tracks your day automatically and turns it into a timeline, category breakdown and an AI-written daily report. Local-first." />
+  <meta property="og:url" content="https://defiabell.github.io/day-monitor/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Defiabell/day-monitor/main/docs/social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Defiabell/day-monitor/main/docs/social-preview.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://defiabell.github.io/day-monitor/#website",
+        "name": "Day Monitor",
+        "url": "https://defiabell.github.io/day-monitor/",
+        "inLanguage": "en",
+        "author": { "@id": "https://defiabell.com/#person" },
+        "publisher": { "@id": "https://defiabell.com/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://defiabell.com/#person",
+        "name": "Jinkun Sun",
+        "alternateName": "Defiabell",
+        "url": "https://defiabell.com/",
+        "sameAs": ["https://github.com/Defiabell", "https://defiabell.github.io/", "https://defiabell.pages.dev/"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://defiabell.github.io/day-monitor/#app",
+        "name": "Day Monitor",
+        "url": "https://defiabell.github.io/day-monitor/",
+        "description": "macOS menu-bar app that tracks your day with Claude and shows a timeline, categories, trends and an AI daily report. All data stays in a local SQLite database.",
+        "image": "https://raw.githubusercontent.com/Defiabell/day-monitor/main/docs/social-preview.png",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "macOS 12+",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+        "downloadUrl": "https://github.com/Defiabell/day-monitor/releases/latest",
+        "license": "https://github.com/Defiabell/day-monitor/blob/main/LICENSE",
+        "sameAs": "https://github.com/Defiabell/day-monitor",
+        "isPartOf": { "@id": "https://defiabell.github.io/day-monitor/#website" },
+        "author": { "@id": "https://defiabell.com/#person" }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font: 17px/1.7 -apple-system, system-ui, sans-serif; background: #fff; color: #1d2330; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: 22px; margin: 2em 0 .4em; }
+    .lead { font-size: 19px; color: #4a5365; }
+    a { color: #1a5fd0; }
+    .cta { display: inline-block; margin: 20px 16px 8px 0; padding: 11px 20px; border-radius: 10px; background: #1a5fd0; color: #fff; text-decoration: none; }
+    .cta.alt { background: transparent; color: #1a5fd0; border: 1px solid #1a5fd0; }
+    img { max-width: 100%; height: auto; border-radius: 10px; margin-top: 24px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #12151c; color: #e2e6ef; } .lead { color: #aab2c3; } a { color: #8ab4ff; }
+      .cta { background: #2b6cff; color: #fff; } .cta.alt { background: transparent; color: #8ab4ff; border-color: #8ab4ff; }
+    }
+  </style>
 </head>
-<body><a href="./dashboard.html">Open the Day Monitor demo dashboard →</a></body>
+<body>
+<main>
+  <h1>Day Monitor</h1>
+  <p class="lead">A macOS menu-bar app that keeps track of what you did all day, without timers to start or stop.</p>
+  <a class="cta" href="./dashboard.html">Open the demo dashboard</a><a class="cta alt" href="https://github.com/Defiabell/day-monitor/releases/latest">Download for macOS</a>
+
+  <h2>What it does</h2>
+  <p>About every 20 seconds the app takes a screenshot, sends it to Claude Haiku, and gets back a one-line label such as "coding in VS Code" or "replying on Slack". The label, a timestamp and a perceptual hash used for de-duplication go into a local SQLite database. The screenshot itself is processed in memory and never written to disk.</p>
+  <p>The dashboard has six views: timeline, categories, trends, app ranking, events and an AI-written daily report. It also counts tokens and cost, and pauses itself when a monthly budget you set is used up.</p>
+
+  <h2>What this page is</h2>
+  <p>The demo dashboard runs in your browser on generated sample data, so you can look around without installing anything. It is not your data and nothing is sent anywhere.</p>
+
+  <h2>Getting started</h2>
+  <p>You need macOS 12 or later and an Anthropic API key, or any Anthropic-compatible endpoint, including a local model through ollama, which keeps everything on your machine. Download the .dmg or .zip from the releases page, or install with Homebrew: <code>brew tap defiabell/tap</code> then <code>brew install --cask day-monitor</code>. The app is not notarized, so on first launch right-click the icon, choose Open and confirm. Source and a longer README are on <a href="https://github.com/Defiabell/day-monitor">GitHub</a>.</p>
+
+  <img src="https://raw.githubusercontent.com/Defiabell/day-monitor/main/docs/social-preview.png" alt="Day Monitor dashboard preview" width="720" />
+</main>
+</body>
 </html>
